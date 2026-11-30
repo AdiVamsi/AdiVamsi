@@ -101,7 +101,7 @@ export function hero(narrow) {
       : `<path class="n${i}" d="M${nx - 38} ${cy}h36" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;
   });
 
-  body += `<text x="${x0}" y="${narrow ? 66 : 76}" font-size="${narrow ? 36 : 34}" font-weight="800" letter-spacing="-.7" fill="#fff">Adi Vamsi Sai</text><text x="${x0}" y="${narrow ? 96 : 105}" font-size="${narrow ? 18 : 17}" fill="${C.soft}">Generative AI engineer, six years in software</text>`;
+  body += `<text x="${x0}" y="${narrow ? 66 : 76}" font-size="${narrow ? 33 : 34}" font-weight="800" letter-spacing="-.7" fill="#fff">Adi Vamsi Sai Maddirala</text><text x="${x0}" y="${narrow ? 96 : 105}" font-size="${narrow ? 18 : 17}" fill="${C.soft}">Generative AI engineer, six years in software</text>`;
 
   /* Opening line. Visible on the first frame, so it also works as a still. */
   css.push(`@keyframes open{0%,${pc(4.2)}{opacity:1}${pc(4.6)},${pc(33.3)}{opacity:0}${pc(33.9)},100%{opacity:1}}.open{animation:open ${T}s linear infinite}`);
@@ -125,5 +125,5 @@ export function hero(narrow) {
     fade(`s${i}`, s.at + 0.6, s.end);
     body += `<text class="s${i} m" x="${x0}" y="${num(py + 96 + s.a.length * fs * 1.28 + 6)}" font-size="14" letter-spacing=".4" fill="${s.bad ? C.soft : s.col}">${esc(s.src)}</text>`;
   });
-  return card(W, H, 'Adi Vamsi Sai, generative AI engineer, six years in software. Most AI will answer anything. Mine has to prove it.', css.join(''), body, light);
+  return card(W, H, 'Adi Vamsi Sai Maddirala, generative AI engineer, six years in software. Most AI will answer anything. Mine has to prove it.', css.join(''), body, light);
 }

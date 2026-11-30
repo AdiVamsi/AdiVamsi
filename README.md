@@ -1,6 +1,6 @@
-<a href="https://portfolio-orpin-rho-13.vercel.app"><picture><source media="(max-width: 600px)" srcset="images/live/hero-phone.svg"><img src="images/live/hero.svg" width="100%" alt="Adi Vamsi Sai, generative AI engineer, six years in software. Most AI will answer anything. Mine has to prove it."></picture></a>
+<a href="https://portfolio-orpin-rho-13.vercel.app"><picture><source media="(max-width: 600px)" srcset="images/live/hero-phone.svg"><img src="images/live/hero.svg" width="100%" alt="Adi Vamsi Sai Maddirala, generative AI engineer, six years in software. Most AI will answer anything. Mine has to prove it."></picture></a>
 
-I build AI that checks its facts, shows where the answer came from, and knows when to ask a person. Most recently at **H-E-B**, and before that on backend services at **Microsoft**.
+I build AI that checks its facts, shows where the answer came from, and knows when to ask a person. Most recently I was a GenAI Developer at **H-E-B**, and before that a Software Engineer at **Microsoft**.
 
 On this page, **color means there's a source.** When it has to refuse, the color goes out.
 
@@ -12,7 +12,7 @@ On this page, **color means there's a source.** When it has to refuse, the color
 
 <picture><source media="(max-width: 600px)" srcset="images/live/feel-phone.svg"><img src="images/live/feel.svg" width="100%" alt="In real time: a slow reply at H-E-B went from 4.2 to 3.1 seconds, and a busy endpoint at Microsoft from 480 to 350 milliseconds. Finding the right policy went from 78% to 89%. 28 recurring failures became regression tests."></picture>
 
-<sub>Reply and request times are 95th percentile, from load tests.</sub>
+<sub>Reply and request times are 95th percentile, from load tests. The H-E-B one had 25 users.</sub>
 
 <br>
 
@@ -24,17 +24,68 @@ On this page, **color means there's a source.** When it has to refuse, the color
 
 Code you can read: [insurance-claim-rag](https://github.com/AdiVamsi/insurance-claim-rag) cites the exact clause or refuses, [indian-sme-engine](https://github.com/AdiVamsi/indian-sme-engine) says who to call next, and [agent-hub](https://github.com/AdiVamsi/agent-hub) runs 15 agents overnight and rolls back what doesn't help.
 
-<details><summary><b>The stack, for people who skim</b></summary>
+<br>
+
+## My resume, folded up
+
+<details><summary><b>H-E-B</b> · GenAI Developer · Jan 2023 to Nov 2026</summary>
 
 &nbsp;
 
-**Languages:** Python, Java, C#, SQL, TypeScript, JavaScript<br>
-**LLMs and agents:** OpenAI, Claude, Gemini, Bedrock, LangChain, LangGraph, function calling, guardrails<br>
-**Retrieval:** RAG, embeddings, hybrid search, reranking, ChromaDB, evaluation<br>
-**Machine learning:** PyTorch, Transformers, pandas, NumPy<br>
-**Backend and data:** FastAPI, Spring Boot, PostgreSQL, Redis, Kafka, Airflow, SQL Server, Cosmos DB<br>
-**Cloud:** AWS, Azure, Docker, Kubernetes, GitHub Actions, OpenTelemetry<br>
-**Certified:** Oracle Java SE 17 Developer, AWS Cloud Practitioner
+- Built a customer support assistant for curbside pickup and delivery in Python and FastAPI. In a pilot of 120 order-status inquiries, the median lookup went from **3 minutes to 2**.
+- Connected it to order and fulfillment APIs through read-only function calling. Pickup status comes from live records, and substitution and refund policies come from a separate RAG pipeline.
+- Took top-three retrieval accuracy from **78% to 89%** on held-out questions with policy-version filters and reranking. Built the 240-question evaluation set with support reviewers.
+- Cut 95th-percentile response time from **4.2 to 3.1 seconds** in a 25-user load test by caching policy lookups and running independent API calls at the same time.
+- Added rules for handing stale orders, unavailable items, and refunds that need approval to a person. Tested all **36 escalation cases** before each release.
+- Went through unresolved conversations with support leads and turned **28 recurring failures** into regression tests for prompts, tools, and policy updates.
+
+Python, FastAPI, LangChain, LangGraph, ChromaDB, OpenAI API, Claude, Gemini, PostgreSQL, Redis, Kafka, Airflow, AWS (Bedrock, Lambda, ECS, S3), Docker, Kubernetes, GitHub Actions, CI/CD, OpenTelemetry
+
+</details>
+<details><summary><b>Microsoft</b> · Software Engineer · Dec 2020 to Dec 2022</summary>
+
+&nbsp;
+
+- Built and maintained REST endpoints for a distributed backend service, with input validation and contract tests across **8 endpoints** that other services depend on.
+- Cut 95th-percentile latency from **480 to 350 ms** in load tests on a busy endpoint by batching database reads and removing a redundant service call.
+- Automated **45 API regression checks** in Python and CI, taking manual release checks from **90 to 55 minutes** per release.
+- Added correlation IDs and structured logs across **3 services**, so on-call engineers could trace a failed request from the API to the dependency behind it.
+- Reproduced intermittent timeouts under load and added bounded retries, with regression tests for timeouts, duplicate requests, and partial responses.
+
+Python, Java, C#, Spring Boot, REST APIs, microservices, SQL Server, Azure SQL, Azure Cosmos DB, PostgreSQL, Azure (App Service, AKS, Functions), Docker, Kubernetes, CI, Git
+
+</details>
+<details><summary><b>Projects</b> · what each one does and how I tested it</summary>
+
+&nbsp;
+
+- **Customer Support Copilot for SaaS Teams** answers account questions from help articles, release notes, and what the customer is entitled to, with a source link on each answer. It checks tenant permissions before searching and sends conflicting evidence to a support agent. Tested on a reference set of tickets for recall, citation accuracy, and speed.
+- **Incident Triage Assistant for On-Call Engineers** is read-only. It matches deployments with error spikes, logs, and metrics, then builds a timeline with evidence for each likely cause. Tested by replaying past incidents and comparing its ranked causes with the postmortems, and by checking that it flags missing telemetry and competing explanations.
+- **Product Analytics Assistant for Product Managers** turns activation and retention questions into SQL, using approved metric definitions and read-only views. It validates the query first and shows the cohort, dates, and SQL. Tested against queries analysts wrote.
+
+</details>
+<details><summary><b>Skills</b> · Python, LLMs, RAG, agents, AWS, Azure</summary>
+
+&nbsp;
+
+**Languages:** Python, Java, C#, SQL, JavaScript, TypeScript<br>
+**LLMs:** OpenAI API, Claude, Gemini, AWS Bedrock, Ollama, prompt engineering, function calling, tool calling, structured outputs, guardrails, human-in-the-loop, LLM evaluation<br>
+**RAG and agents:** LangChain, LangGraph, multi-agent orchestration, agent evaluation, ChromaDB, vector databases, embeddings, semantic search, hybrid search, reranking, metadata filtering, text-to-SQL<br>
+**Machine learning:** PyTorch, Transformers, scikit-learn, pandas, NumPy, MLflow, Hugging Face, feature engineering, text classification, information extraction, summarization<br>
+**Backend and web:** FastAPI, Pydantic, Spring Boot, Node.js, Express, React, Next.js, REST APIs, microservices, distributed systems, async Python, WebSockets, JWT<br>
+**Data:** PostgreSQL, Redis, SQL Server, Azure SQL, Azure Cosmos DB, Apache Kafka, Apache Airflow<br>
+**Cloud:** AWS (Bedrock, Lambda, ECS, S3), Azure (App Service, AKS, Functions), Docker, Kubernetes, Git, GitHub Actions, CI/CD<br>
+**Testing and monitoring:** OpenTelemetry, structured logging, request tracing, production monitoring, API, contract, regression, and load testing
+
+</details>
+<details><summary><b>Education and certifications</b> · M.S., B.Tech, Oracle, AWS</summary>
+
+&nbsp;
+
+**M.S., Information Technology**, Webster University, Jan 2023 to May 2024<br>
+**B.Tech, Computer Science Engineering**, GITAM Deemed University, Jun 2016 to Jun 2020<br>
+**Oracle Certified Professional**, Java SE 17 Developer<br>
+**AWS Certified Cloud Practitioner**
 
 </details>
 
