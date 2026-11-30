@@ -2,6 +2,8 @@
 
 I build AI that checks its facts, shows where the answer came from, and knows when to ask a person. Most recently at **H-E-B**, and before that on backend services at **Microsoft**.
 
+On this page, **color means there's a source.** When it has to refuse, the color goes out.
+
 [**Resume**](https://portfolio-orpin-rho-13.vercel.app/Adi_Vamsi_Sai_Resume_GenAI_Engineer.pdf) · [**Portfolio**](https://portfolio-orpin-rho-13.vercel.app) · [**LinkedIn**](https://www.linkedin.com/in/adi-vamsi-sai-maddirala-326667128) · [**Email**](mailto:adivamsi1998@gmail.com)
 
 <br>
@@ -76,7 +78,7 @@ Four customers, all made up. The decisions are the kind I build for. Pick one fo
 
 ## This README answers back
 
-<a href="https://github.com/AdiVamsi/AdiVamsi/issues/new?title=ask%3A%20&body=Put%20your%20question%20after%20%22ask%3A%22%20in%20the%20title%2C%20then%20submit.%20You%27ll%20get%20an%20answer%20with%20its%20source%2C%20or%20a%20refusal."><picture><source media="(max-width: 600px)" srcset="images/live/dial-phone.svg"><img src="images/live/dial.svg" width="100%" alt="Ask this profile a question. Mint lines on the dial are facts that answered questions, longer the more they are asked about. Amber lines are refusals."></picture></a>
+<a href="https://github.com/AdiVamsi/AdiVamsi/issues/new?title=ask%3A%20&body=Put%20your%20question%20after%20%22ask%3A%22%20in%20the%20title%2C%20then%20submit.%20You%27ll%20get%20an%20answer%20with%20its%20source%2C%20or%20a%20refusal."><picture><source media="(max-width: 600px)" srcset="images/live/dial-phone.svg"><img src="images/live/dial.svg" width="100%" alt="Ask this profile a question. Colored lines on the dial are facts that answered questions, longer the more they are asked about. Grey lines are refusals."></picture></a>
 
 Ask anything. My search engine runs right here in this repo, replies with a source or refuses, and draws your question on the dial. No language model, no server. [How it works](machine/answer.mjs)
 
