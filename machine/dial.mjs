@@ -2,7 +2,7 @@
 import { C, card, esc, num } from './kit.mjs';
 
 export function dial(log, groups, total, narrow) {
-  const [W, H, cx, cy, R] = narrow ? [480, 690, 240, 492, 118] : [800, 430, 545, 222, 122];
+  const [W, H, cx, cy, R] = narrow ? [480, 690, 232, 492, 106] : [800, 430, 545, 222, 122];
   const x = narrow ? 30 : 40;
   const answered = log.filter((e) => e.fact >= 0), refused = log.length - answered.length;
   const at = (a, r) => `${num(cx + r * Math.sin(a))} ${num(cy - r * Math.cos(a))}`;
