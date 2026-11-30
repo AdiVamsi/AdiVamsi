@@ -41,7 +41,7 @@ jobs:
           gh issue close "$NUMBER"
       - name: Draw the line
         run: |
-          git add machine/asked.json images/live/dial.svg
+          git add machine/asked.json images/live/dial.svg images/live/dial-phone.svg
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

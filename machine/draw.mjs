@@ -9,6 +9,6 @@ const save = (name, svg) => writeFileSync(`images/live/${name}.svg`, svg);
 save('hero', hero(false)); save('hero-phone', hero(true));
 save('feel', feel(false)); save('feel-phone', feel(true));
 calls.forEach((c, i) => {
-  save(`call-${i + 1}`, call(i));
-  c.opts.forEach((_, k) => { save(`choice-${i + 1}${'ab'[k]}`, choice(i, k)); save(`verdict-${i + 1}${'ab'[k]}`, verdict(i, k)); });
+  save(`call-${i + 1}`, call(i)); save(`call-${i + 1}-phone`, call(i, true));
+  c.opts.forEach((_, k) => { save(`choice-${i + 1}${'ab'[k]}`, choice(i, k)); save(`verdict-${i + 1}${'ab'[k]}`, verdict(i, k)); save(`verdict-${i + 1}${'ab'[k]}-phone`, verdict(i, k, true)); });
 });

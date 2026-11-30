@@ -26,7 +26,11 @@ order.forEach(({ f }, at) => {
 
 const file = 'machine/asked.json';
 const log = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
-const draw = () => writeFileSync('images/live/dial.svg', dial(log.map((e) => ({ ...e, fact: e.id === null ? -1 : (place.get(e.id) ?? -1) })), groups, facts.length));
+const draw = () => {
+  const lines = log.map((e) => ({ ...e, fact: e.id === null ? -1 : (place.get(e.id) ?? -1) }));
+  writeFileSync('images/live/dial.svg', dial(lines, groups, facts.length, false));
+  writeFileSync('images/live/dial-phone.svg', dial(lines, groups, facts.length, true));
+};
 
 const question = (process.env.QUESTION ?? '').replace(/^\s*ask\s*:\s*/i, '').slice(0, 200).trim();
 if (process.argv.includes('--draw')) {
@@ -48,7 +52,7 @@ if (process.argv.includes('--draw')) {
     if (missing.length) lines.push(`I haven’t listed ${missing.join(' or ')}, but this is close:`);
     lines.push(...hits.slice(0, kind === 'overview' ? 3 : 2).map(cite));
   }
-  lines.push('<sub>Answered by the search from my portfolio, running in GitHub Actions. No language model wrote this. Your question drew a line on [the dial](https://github.com/AdiVamsi).</sub>');
+  lines.push('<sub>Answered by the search from my portfolio, running in GitHub Actions. No language model wrote this. Your question is now on [the dial](https://github.com/AdiVamsi).</sub>');
   writeFileSync(process.env.REPLY_FILE ?? 'reply.md', lines.join('\n\n') + '\n');
 
   const today = new Date().toISOString().slice(0, 10);
